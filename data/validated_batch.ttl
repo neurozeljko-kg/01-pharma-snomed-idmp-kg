@@ -1,0 +1,36 @@
+@prefix : <http://neurozeljko.org/ontologies/pharma-snomed-idmp#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:Midazolam_7_5mg_Tablet a :MedicinalProduct ;
+    :hasActiveIngredient :Midazolam_Molecule ;
+    :hasMPID "EU-10120-0075"^^xsd:string ;
+    :hasNDC "0004-1960-01"^^xsd:string .
+
+:Simvastatin_40mg_Tablet a :MedicinalProduct ;
+    :hasActiveIngredient :Simvastatin_Molecule ;
+    :hasMPID "EU-10104-0040"^^xsd:string ;
+    :hasNDC "0006-0740-54"^^xsd:string .
+
+:Tofacitinib_5mg_Tablet a :MedicinalProduct ;
+    :hasActiveIngredient :Tofacitinib_Molecule ;
+    :hasMPID "EU-10112-0005"^^xsd:string ;
+    :hasNDC "0069-1001-01"^^xsd:string .
+
+:JAK1_Kinase a :TargetProtein .
+
+:Midazolam_Molecule a :ChemicalEntity ;
+    :metabolizedBy :CYP3A4 .
+
+:Simvastatin_Molecule a :ChemicalEntity ;
+    :metabolizedBy :CYP3A4 .
+
+:Tofacitinib_Molecule a :ChemicalEntity ;
+    :targetsProtein :JAK1_Kinase .
+
+:CYP3A4 a :MetabolicEnzyme .
+
+
+# RDF-star Epistemic Provenance Statements
+<< :Simvastatin_Molecule :metabolizedBy :CYP3A4 >> :confidenceScore "0.97"^^xsd:decimal ; :clinicalPhase "Phase IV Pharmacovigilance" ; prov:wasDerivedFrom "EMA/CHMP Assessment Report 2026" .
+<< :Midazolam_Molecule :metabolizedBy :CYP3A4 >> :confidenceScore "0.99"^^xsd:decimal ; :clinicalPhase "Phase IV Pharmacovigilance" ; prov:wasDerivedFrom "FDA Clinical Pharmacology DDI Table" .
+<< :Unknown_Molecule :metabolizedBy :CYP3A4 >> :confidenceScore "0.60"^^xsd:decimal ; :clinicalPhase "Preclinical" ; prov:wasDerivedFrom "Internal Draft" .

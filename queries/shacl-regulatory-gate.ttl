@@ -1,8 +1,38 @@
-PREFIX : <http://neurozeljko.org/ontologies/pharma-snomed-idmp#>
-PREFIX sh: <http://www.w3.org/ns/shacl#>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+@prefix : <http://neurozeljko.org/ontologies/pharma-snomed-idmp#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 :MedicinalProductRegulatoryShape a sh:NodeShape ;
     sh:targetClass :MedicinalProduct ;
-    sh:property [ sh:path :hasMPID ; sh:minCount 1 ; sh:datatype xsd:string ; sh:message "REGULATORY BLOCK: Missing mandatory ISO IDMP (hasMPID) code." ] ;
-    sh:property [ sh:path :hasNDC ; sh:minCount 1 ; sh:datatype xsd:string ; sh:message "REGULATORY BLOCK: Missing mandatory US National Drug Code (hasNDC)." ] .
+    sh:property [
+        sh:path :hasMPID ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^EU-[0-9]{5}-[0-9]{4}$" ;
+        sh:message "REGULATORY BLOCK: Invalid or missing ISO IDMP MPID (expected ^EU-XXXXX-XXXX$)." ;
+    ] ;
+    sh:property [
+        sh:path :hasNDC ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[0-9]{4,5}-[0-9]{3,4}-[0-9]{1,2}$" ;
+        sh:message "REGULATORY BLOCK: Invalid or missing US FDA National Drug Code (NDC)." ;
+    ] ;
+    sh:property [
+        sh:path :hasActiveIngredient ;
+        sh:minCount 1 ;
+        sh:class :ChemicalEntity ;
+        sh:message "REGULATORY BLOCK: MedicinalProduct must link to at least one ChemicalEntity." ;
+    ] .
+
+:HealthcareProviderShape a sh:NodeShape ;
+    sh:targetClass :HealthcareProvider ;
+    sh:property [
+        sh:path :hasNPI ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[0-9]{10}$" ;
+        sh:message "REGULATORY BLOCK: Prescriber requires a valid 10-digit CMS NPI identifier." ;
+    ] .

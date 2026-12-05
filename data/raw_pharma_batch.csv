@@ -1,0 +1,5 @@
+drug_id,mpid,ndc,ingredient_id,enzyme_id,target_id,confidence,phase,source
+Simvastatin_40mg_Tablet,EU-10104-0040,0006-0740-54,Simvastatin_Molecule,CYP3A4,,0.97,Phase IV Pharmacovigilance,EMA/CHMP Assessment Report 2026
+Tofacitinib_5mg_Tablet,EU-10112-0005,0069-1001-01,Tofacitinib_Molecule,,JAK1_Kinase,0.95,Phase IV Pharmacovigilance,FDA NDA 203214 Review
+Midazolam_7_5mg_Tablet,EU-10120-0075,0004-1960-01,Midazolam_Molecule,CYP3A4,,0.99,Phase IV Pharmacovigilance,FDA Clinical Pharmacology DDI Table
+Unregistered_Test_Compound_X,INVALID-MPID,,Unknown_Molecule,CYP3A4,,0.60,Preclinical,Internal Draft

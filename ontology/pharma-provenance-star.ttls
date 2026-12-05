@@ -1,0 +1,13 @@
+@prefix : <http://neurozeljko.org/ontologies/pharma-snomed-idmp#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<< :Atorvastatin_Molecule :metabolizedBy :CYP3A4 >>
+    :confidenceScore "0.98"^^xsd:decimal ;
+    :clinicalPhase "Phase IV Pharmacovigilance" ;
+    prov:wasDerivedFrom "EMA/CHMP Assessment Report 2026" .
+
+<< :Upadacitinib_Molecule :targetsProtein :JAK1_Kinase >>
+    :confidenceScore "0.96"^^xsd:decimal ;
+    :clinicalPhase "Phase III/IV Clinical" ;
+    prov:wasDerivedFrom "FDA NDA 211675 Clinical Pharmacology Review" .

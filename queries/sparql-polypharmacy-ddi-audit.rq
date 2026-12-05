@@ -1,0 +1,15 @@
+PREFIX : <http://neurozeljko.org/ontologies/pharma-snomed-idmp#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+SELECT ?enzyme (COUNT(DISTINCT ?drug) AS ?coMedicatedHighRiskCount) (AVG(?confidence) AS ?meanEvidenceConfidence)
+WHERE {
+    ?drug a :CYP3A4_HighRisk_Drug ;
+          :hasActiveIngredient ?molecule .
+    << ?molecule :metabolizedBy ?enzyme >>
+        :confidenceScore ?confidence ;
+        prov:wasDerivedFrom ?source .
+    FILTER(?confidence >= 0.85)
+}
+GROUP BY ?enzyme
+HAVING (COUNT(DISTINCT ?drug) >= 1)
+ORDER BY DESC(?meanEvidenceConfidence)

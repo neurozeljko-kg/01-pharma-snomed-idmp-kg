@@ -1,0 +1,12 @@
+@prefix : <http://neurozeljko.org/ontologies/pharma-snomed-idmp#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:Unregistered_Test_Compound_X a :MedicinalProduct ;
+    :hasActiveIngredient :Unknown_Molecule ;
+    :hasMPID "INVALID-MPID"^^xsd:string .
+
+:CYP3A4 a :MetabolicEnzyme .
+
+:Unknown_Molecule a :ChemicalEntity ;
+    :metabolizedBy :CYP3A4 .
+
