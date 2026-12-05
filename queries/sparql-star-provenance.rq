@@ -1,0 +1,11 @@
+PREFIX : <http://neurozeljko.org/ontologies/pharma-snomed-idmp#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+SELECT ?drug ?mpid ?ndc ?molecule ?enzyme ?confidence ?phase ?source
+WHERE {
+    << ?molecule :metabolizedBy ?enzyme >>
+        :confidenceScore ?confidence ;
+        :clinicalPhase ?phase ;
+        prov:wasDerivedFrom ?source .
+    OPTIONAL { ?drug :hasMPID ?mpid ; :hasNDC ?ndc . }
+}

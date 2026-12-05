@@ -1,0 +1,263 @@
+@prefix : <http://www.semanticweb.org/euroneuro/ontologies/2026/11/untitled-ontology-5/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/euroneuro/ontologies/2026/11/untitled-ontology-5/> .
+
+<http://neurozeljko.org/ontologies/pharma-snomed-idmp> rdf:type owl:Ontology ;
+                                                        owl:imports <http://purl.obolibrary.org/obo/bfo/2019-08-26/bfo.owl> .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#associatedWithDisease
+:associatedWithDisease rdf:type owl:ObjectProperty .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#forDiagnosis
+:forDiagnosis rdf:type owl:ObjectProperty .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#forProduct
+:forProduct rdf:type owl:ObjectProperty .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#hasActiveIngredient
+:hasActiveIngredient rdf:type owl:ObjectProperty ;
+                     rdfs:domain :MedicinalProduct ;
+                     rdfs:range :ChemicalEntity .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#inhibitsEnzyme
+:inhibitsEnzyme rdf:type owl:ObjectProperty .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#metabolizedBy
+:metabolizedBy rdf:type owl:ObjectProperty .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#prescribedBy
+:prescribedBy rdf:type owl:ObjectProperty .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#targetsProtein
+:targetsProtein rdf:type owl:ObjectProperty .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#hasMPID
+:hasMPID rdf:type owl:DatatypeProperty .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#hasNDC
+:hasNDC rdf:type owl:DatatypeProperty .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#hasNPI
+:hasNPI rdf:type owl:DatatypeProperty .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#hipaaDeidentified
+:hipaaDeidentified rdf:type owl:DatatypeProperty .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#snomedCode
+:snomedCode rdf:type owl:DatatypeProperty .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#ActiveIngredientRole
+:ActiveIngredientRole rdf:type owl:Class ;
+                      rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000023> .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#AdverseDrugReaction
+:AdverseDrugReaction rdf:type owl:Class ;
+                     rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000016> .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#AutoimmuneDisease
+:AutoimmuneDisease rdf:type owl:Class ;
+                   rdfs:subClassOf :Disease .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#CYP3A4_HighRisk_Drug
+:CYP3A4_HighRisk_Drug rdf:type owl:Class ;
+                      owl:equivalentClass [ owl:intersectionOf ( :MedicinalProduct
+                                                                 [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty :hasActiveIngredient ;
+                                                                   owl:someValuesFrom [ owl:intersectionOf ( :ChemicalEntity
+                                                                                                             [ rdf:type owl:Restriction ;
+                                                                                                               owl:onProperty :metabolizedBy ;
+                                                                                                               owl:someValuesFrom :MetabolicEnzyme
+                                                                                                             ]
+                                                                                                           ) ;
+                                                                                        rdf:type owl:Class
+                                                                                      ]
+                                                                 ]
+                                                               ) ;
+                                            rdf:type owl:Class
+                                          ] ;
+                      rdfs:subClassOf :MedicinalProduct .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#ChemicalEntity
+:ChemicalEntity rdf:type owl:Class ;
+                rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000040> .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#Disease
+:Disease rdf:type owl:Class ;
+         rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000016> .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#HealthcareProvider
+:HealthcareProvider rdf:type owl:Class ;
+                    rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000040> .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#MedicinalProduct
+:MedicinalProduct rdf:type owl:Class ;
+                  rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000040> .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#MetabolicEnzyme
+:MetabolicEnzyme rdf:type owl:Class ;
+                 rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000040> .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#PriorAuth_AutoApproved_Request
+:PriorAuth_AutoApproved_Request rdf:type owl:Class ;
+                                owl:equivalentClass [ owl:intersectionOf ( :PriorAuthorizationRequest
+                                                                           [ rdf:type owl:Restriction ;
+                                                                             owl:onProperty :forDiagnosis ;
+                                                                             owl:someValuesFrom :Disease
+                                                                           ]
+                                                                           [ rdf:type owl:Restriction ;
+                                                                             owl:onProperty :forProduct ;
+                                                                             owl:someValuesFrom :MedicinalProduct
+                                                                           ]
+                                                                           [ rdf:type owl:Restriction ;
+                                                                             owl:onProperty :prescribedBy ;
+                                                                             owl:someValuesFrom :HealthcareProvider
+                                                                           ]
+                                                                         ) ;
+                                                      rdf:type owl:Class
+                                                    ] ;
+                                rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000031> .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#PriorAuthorizationApprovedRole
+:PriorAuthorizationApprovedRole rdf:type owl:Class ;
+                                rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000023> .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#PriorAuthorizationRequest
+:PriorAuthorizationRequest rdf:type owl:Class ;
+                           rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000031> .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#RepurposingCandidate_Drug
+:RepurposingCandidate_Drug rdf:type owl:Class ;
+                           owl:equivalentClass [ owl:intersectionOf ( :MedicinalProduct
+                                                                      [ rdf:type owl:Restriction ;
+                                                                        owl:onProperty :hasActiveIngredient ;
+                                                                        owl:someValuesFrom [ owl:intersectionOf ( :ChemicalEntity
+                                                                                                                  [ rdf:type owl:Restriction ;
+                                                                                                                    owl:onProperty :targetsProtein ;
+                                                                                                                    owl:someValuesFrom [ owl:intersectionOf ( :TargetProtein
+                                                                                                                                                              [ rdf:type owl:Restriction ;
+                                                                                                                                                                owl:onProperty :associatedWithDisease ;
+                                                                                                                                                                owl:someValuesFrom :AutoimmuneDisease
+                                                                                                                                                              ]
+                                                                                                                                                            ) ;
+                                                                                                                                         rdf:type owl:Class
+                                                                                                                                       ]
+                                                                                                                  ]
+                                                                                                                ) ;
+                                                                                             rdf:type owl:Class
+                                                                                           ]
+                                                                      ]
+                                                                    ) ;
+                                                 rdf:type owl:Class
+                                               ] ;
+                           rdfs:subClassOf :MedicinalProduct .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#TargetProtein
+:TargetProtein rdf:type owl:Class ;
+               rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000040> .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#Atorvastatin_Molecule
+:Atorvastatin_Molecule rdf:type owl:NamedIndividual ,
+                                :ChemicalEntity ;
+                       :metabolizedBy :CYP3A4 .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#CYP3A4
+:CYP3A4 rdf:type owl:NamedIndividual ,
+                 :MetabolicEnzyme .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#Dr_Smith_Clinic
+:Dr_Smith_Clinic rdf:type owl:NamedIndividual ,
+                          :HealthcareProvider ;
+                 :hasNPI "1234567893" .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#JAK1_Kinase
+:JAK1_Kinase rdf:type owl:NamedIndividual ,
+                      :TargetProtein ;
+             :associatedWithDisease :Rheumatoid_Arthritis .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#Lipitor_20mg_Tablet
+:Lipitor_20mg_Tablet rdf:type owl:NamedIndividual ,
+                              :MedicinalProduct ;
+                     :hasActiveIngredient :Atorvastatin_Molecule .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#PA_Req_2026_001
+:PA_Req_2026_001 rdf:type owl:NamedIndividual ,
+                          :PriorAuthorizationRequest ;
+                 :forDiagnosis :Rheumatoid_Arthritis ;
+                 :forProduct :Rinvoq_15mg_Tablet ;
+                 :prescribedBy :Dr_Smith_Clinic ;
+                 :hipaaDeidentified "true"^^xsd:boolean .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#Rheumatoid_Arthritis
+:Rheumatoid_Arthritis rdf:type owl:NamedIndividual ,
+                               :AutoimmuneDisease ;
+                      :snomedCode "69896004" .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#Rinvoq_15mg_Tablet
+:Rinvoq_15mg_Tablet rdf:type owl:NamedIndividual ,
+                             :MedicinalProduct ;
+                    :hasActiveIngredient :Upadacitinib_Molecule ;
+                    :hasMPID "EU-10421-0001" ;
+                    :hasNDC "0074-2306-30" .
+
+
+###  http://neurozeljko.org/ontologies/pharma-snomed-idmp#Upadacitinib_Molecule
+:Upadacitinib_Molecule rdf:type owl:NamedIndividual ,
+                                :ChemicalEntity ;
+                       :targetsProtein :JAK1_Kinase .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

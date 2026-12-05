@@ -1,0 +1,8 @@
+PREFIX : <http://neurozeljko.org/ontologies/pharma-snomed-idmp#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+:MedicinalProductRegulatoryShape a sh:NodeShape ;
+    sh:targetClass :MedicinalProduct ;
+    sh:property [ sh:path :hasMPID ; sh:minCount 1 ; sh:datatype xsd:string ; sh:message "REGULATORY BLOCK: Missing mandatory ISO IDMP (hasMPID) code." ] ;
+    sh:property [ sh:path :hasNDC ; sh:minCount 1 ; sh:datatype xsd:string ; sh:message "REGULATORY BLOCK: Missing mandatory US National Drug Code (hasNDC)." ] .
